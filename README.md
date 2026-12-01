@@ -37,7 +37,27 @@ Full page navigation automatically refreshes the snapshot.
 
 `nix-shell` supplies Node and zip. `make release` runs checks and writes unsigned
 ZIP packages under `artifacts/`. `make install-hooks` enables the pre-commit checks.
-Versions use `YYYY.MM.DD`, compatible with both extension manifests.
+Versions are dates written `YYYY.M.D` without leading zeros (both browsers reject
+`2026.12.01`), with an optional fourth part for a second release on the same day.
+
+## Releases
+
+Prebuilt packages are on the GitHub releases page: a Chrome zip to load unpacked,
+and a Firefox `.xpi` signed by Mozilla as an unlisted add-on, which installs
+permanently by opening the file in Firefox.
+
+To cut a release, bump `version` in `package.json` on a branch, merge it, then
+tag `main` with that version and push the tag:
+
+```sh
+git tag 2026.12.1
+git push origin 2026.12.1
+```
+
+The release workflow checks the tag matches `package.json`, runs the checks,
+signs the Firefox package through AMO and publishes the release. It needs the
+repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`, an API key pair from
+addons.mozilla.org (Tools > Manage API Keys).
 
 ## Data handling
 
