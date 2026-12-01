@@ -1,0 +1,12 @@
+{
+  "name": "discourse-devtools",
+  "version": "2026.11.11",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test test/*.test.js",
+    "lint": "node scripts/check.js",
+    "check": "npm run lint && npm test && npm run build"
+  }
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Discourse</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+  <header><div><h1>Discourse</h1><p>Client settings and page context</p></div><div class="actions"><button id="refresh">Refresh</button><button id="copy" disabled>Copy debug summary</button></div></header>
+  <p id="status" role="status" aria-live="polite">Connecting to the inspected page…</p>
+  <p class="hint">Snapshots stay in this panel. The summary includes the site origin, but excludes usernames, IDs, page paths, and setting values.</p>
+  <main hidden>
+    <details><summary>Page, user, theme, and chat context</summary><div id="context"></div></details>
+    <section aria-labelledby="settings-title">
+      <h2 id="settings-title">Client settings <span id="count"></span></h2>
+      <div class="filters"><label>Search <input id="query" type="search" placeholder="Name or value" autocomplete="off"></label><label>Source <select id="source"><option value="">All settings</option><option>Theme override</option><option>Upcoming change</option></select></label></div>
+      <div class="table-wrap"><table><thead><tr><th>Setting</th><th>Value</th><th>Source</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="settings"></tbody></table></div>
+      <p id="empty" hidden>No matching settings.</p>
+    </section>
+  </main>
+  <script type="module" src="panel.js"></script>
+</body></html>
